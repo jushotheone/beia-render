@@ -137,7 +137,7 @@ jobs:
       - name: Install Kokoro TTS (CPU torch — no GPU, no paid API)
         run: |
           python -m pip install --upgrade pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu  # 2.16 dropped torch.jit.script, which kokoro's spaCy dependency calls on import (every narration failed 24-29 Dec 2026)
           pip install kokoro soundfile numpy
 
       - name: Build narration spec
